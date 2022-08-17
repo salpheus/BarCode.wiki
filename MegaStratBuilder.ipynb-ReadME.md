@@ -29,3 +29,13 @@ MSB builds arrays of erosion and hiatal surfaces by user-set rules for erosion a
 With this, the code searches the bed elevation array below every each x-location at each timestep for elevations higher than (or meeting the erosion rules set) and replaces that elevation with the elevation at the current timestep. This is done for all timesteps. The model also creates arrays of only erosion, erosion and hiatal, and deposition surfaces (with only ero, ero-hiat or dep topography stored and NaNs otherwise).
 
 ***
+### Plotting
+You can plot a range of things, I'm not going to explain this here, it's general matplotlib plotting stuff. Have questions? Email me or add a comment. 
+
+***
+### Calculating other fun stuff
+I calculate 'pseudofacies' in the model using bedform stability diagrams. 
+
+In Chamberlin and Hajek (2019), they define upper and lower bar facies by some geometric features, the distribution of bedforms seen in each. Upper bar facies are characterised by generally low shear stress stable bedforms--lower-stage plane beds, ripples, and lower bar facies as high-shear stress stable bedforms--dunes, upper stage plane beds. 
+
+Using the bedform stability diagrams of Van Rijn and Van Gelder (1993), MSB computes the mobility parameter across the model stratigraphy 
