@@ -16,4 +16,16 @@ Digression--I haven't quite figured out how to get other streamwise sections fro
 
 After you declare the section you want, the code sorts and removes all of the other data from the `datamaster`. 
 
-Now, because NAYS2DH uses a curvilinear grid with boundary-fitted co-ordinates, the gridding system vs x-y location indexing gets weird as the bank widens and narrows during the model run. To account for this, all of the bed data (topography, depth, shearstress etc) is projected onto an array that is number-of-timesteps long (axis = 0) x maximum-cross-section-width-during-the-model-run wide * `spacing`, e.g. if `datamaster` covers 500 timesteps, and the `iloc` section being build widens to a max width of 200m wide with a spacing = 1m, MSB will produce a 500 x 200 array of NaNs and at each timestep. In this way, all of the columns are positions along the cross-section, and for every timestep (axis = 0) MSB will infill this array of NaNs at the column index equivalent to the true XS-position (metres) in the grid, if it were in XY space and not grid space. Makes sense?
+Now, because NAYS2DH uses a curvilinear grid with boundary-fitted co-ordinates, the gridding system vs x-y location indexing gets weird as the bank widens and narrows during the model run. To account for this, all of the bed data (topography, depth, shearstress etc) is projected onto an array that is number-of-timesteps long (axis = 0) x maximum-cross-section-width-during-the-model-run wide * `spacing`, e.g. if `datamaster` covers 500 timesteps, and the `iloc` section being build widens to a max width of 200m wide with a spacing = 1m, MSB will produce a 500 x 200 array of NaNs and at each timestep. In this way, all of the columns are positions along the cross-section, and for every timestep (axis = 0) MSB will infill this array of NaNs at the column index equivalent to the true XS-position (metres) in the grid, if it were in XY space and not grid space. Makes sense? After it does this, it will interpolate across all of the NaN values for each timestep to give us a 'denser' grid of more continuous data to work with. This is done for all desired output variables (typically shear stress, depth, flow velocity. 
+
+The process for building streamwise sections is similar, except since the domain is so large, we must define a sub-reach over which we want to look at the streamwise sections. This is done by making a 2D mesh interpolation over the bed at every timestep, and can take a while to run. In my experience, anything that is <1000m long will run in a decent amount of time (couple of minutes for 400 timesteps). Then it does the same 1D interpolation thing as for the cross-sections. 
+
+#### Creating age and erosion surfaces
+MSB builds arrays of erosion and hiatal surfaces by user-set rules for erosion and hiatuses. There are three erosion/hiatal scenarios:
+1. SCENARIO 1: Hiatus = any elevation change that is less than x cm
+2. SCENARIO 2: Hiatus = any elevation change that is less than x % of the average elevation change
+3. SCENARIO 3: Hiatus = any elevation change that is less than the xth percentile of change at the timestep
+
+With this, the code searches the bed elevation array below every each x-location at each timestep for elevations higher than (or meeting the erosion rules set) and replaces that elevation with the elevation at the current timestep. This is done for all timesteps. The model also creates arrays of only erosion, erosion and hiatal, and deposition surfaces (with only ero, ero-hiat or dep topography stored and NaNs otherwise).
+
+***
