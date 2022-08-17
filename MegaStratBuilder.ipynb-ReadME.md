@@ -34,8 +34,21 @@ You can plot a range of things, I'm not going to explain this here, it's general
 
 ***
 ### Calculating other fun stuff
-I calculate 'pseudofacies' in the model using bedform stability diagrams. 
 
-In Chamberlin and Hajek (2019), they define upper and lower bar facies by some geometric features, the distribution of bedforms seen in each. Upper bar facies are characterised by generally low shear stress stable bedforms--lower-stage plane beds, ripples, and lower bar facies as high-shear stress stable bedforms--dunes, upper stage plane beds. 
+#### Pseudofacies
 
-Using the bedform stability diagrams of Van Rijn and Van Gelder (1993), MSB computes the mobility parameter across the model stratigraphy 
+I calculate 'pseudofacies' in the model using bedform stability diagrams. In Chamberlin and Hajek (2019), they define upper and lower bar facies by some geometric features, the distribution of bedforms seen in each. Upper bar facies are characterised by generally low shear stress stable bedforms--lower-stage plane beds, ripples, and lower bar facies as high-shear stress stable bedforms--dunes, upper stage plane beds. 
+
+Using the bedform stability diagrams of Van Rijn and Van Gelder (1993), MSB computes the mobility parameter `mmp` across the model stratigraphy using the local flow depth and velocity conditions for each point along the bed, at each timestep. The `mmp` is then binned using the Van Rijn and Van Gelder (1993) bins for no movement, lower stage plane bedding, dunes, and upper stage plane bedding defined for the specific model grain size.
+
+#### Wheeler Diagrams
+MSB also produces Wheeler diagrams for the sections. This is done for each depositional package (currently at the resolution of the `datamaster` but can be expanded if desired). These Wheelers can be viewed in time, or elevation change (and probably other things too if you want). 
+
+#### Package Statistics
+The depositional packages can also be used to get statistics that give more detail about how the bed and bars develop (growth trajectory, hop length of packages of sediment, geometry etc). And there's heaps of other stuff too. 
+
+#### Widening trends
+There is some rough widening trend work that can be done in the section. To be able to run this part of the code you need to have run the code that ([StratBuilder_buildchannelwidth.ipynb](https://github.com/salpheus/BarCode/blob/main/StratBuilder_buildchannelwidth.ipynb). 
+
+***
+If you want to map bars and get more detailed statistics (in bulk), you have to use [BPick_fnl.ipynb](https://github.com/salpheus/BarCode/blob/main/BPick_fnl.ipynb)
