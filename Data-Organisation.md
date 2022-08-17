@@ -1,3 +1,5 @@
+## Deciphering NAYS2DH Outputs
+
 I've found that the most efficient way to output and store raw model outputs from NAYS2DH is using the programs csv output. These outputs are structured as follows: 
 | I | J | X | Y | ...output variables...|
 |---|---|---|---|---------------------|
@@ -21,4 +23,4 @@ If you are a matlab person, array == matrix. These generally will be 2D unless w
 
 Most times, I will have time in the row direction (see fig, axis = 0) or in the 'page' direction (see fig, axis = 2). Columns (axis = 1) will generally be reserved for space (streamwise or cross-sectionally). 
 
-
+![](https://github.com/salpheus/BarCode/blob/main/BarCode_WIKIPICS/3D_Array.png)
