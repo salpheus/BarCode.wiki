@@ -23,7 +23,7 @@ You can choose the time interval desired for your output it doesn't matter. Stor
 Once you have your outputs in this form you should be ready to do the first routine in the BarCode ConvertFiles.ipynb
 ***
 ## Converting Files with ConvertFiles.ipynb
-As the name suggests, `convertfiles.ipynb` will convert all of your csv outputs to one numpy array with the same structure as the csvs, with time on the 3rd dimension (axis = 2)  
+As the name suggests, [ConvertFiles](https://github.com/salpheus/BarCode/blob/main/Convert_files.ipynb) will convert all of your csv outputs to one numpy array with the same structure as the csvs, with time on the 3rd dimension (axis = 2). 
 
-
+After having converted your files you can move on to building the stratigraphy and using the [MegaStratBuilder](https://github.com/salpheus/BarCode/blob/main/MegaStratBuilder.ipynb).
 
