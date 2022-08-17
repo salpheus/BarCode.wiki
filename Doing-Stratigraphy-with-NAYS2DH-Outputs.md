@@ -5,8 +5,8 @@ There are a couple of codes in here to support different types of analyses, some
 -SA, 17 Aug 2022
 
 ***
-# Data Wrangling 
-## Handling outputs from NAYS2DH
+## Data Wrangling 
+### Handling outputs from NAYS2DH
 
 I've found that the most efficient way to output and store raw model outputs from NAYS2DH is using the programs csv output. These outputs are structured as follows: 
 | I | J | X | Y | ...output variables...|
@@ -21,6 +21,9 @@ I've found that the most efficient way to output and store raw model outputs fro
 You can choose the time interval desired for your output it doesn't matter. Store all of your output csv in the same folder, and I name them all with the same standard name (Result_'number') and a numeric index, this can be 1, 2, 3, 4... or whatever, it just needs to be unique and allow python to iterate through all of the csvs in the folder. 
 
 Once you have your outputs in this form you should be ready to do the first routine in the BarCode ConvertFiles.ipynb
- 
+***
+## Converting Files with ConvertFiles.ipynb
+As the name suggests, `convertfiles.ipynb` will convert all of your csv outputs to one numpy array with the same structure as the csvs, with time on the 3rd dimension (axis = 2)  
+
 
 
