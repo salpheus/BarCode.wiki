@@ -48,7 +48,7 @@ MSB also produces Wheeler diagrams for the sections. This is done for each depos
 The depositional packages can also be used to get statistics that give more detail about how the bed and bars develop (growth trajectory, hop length of packages of sediment, geometry etc). And there's heaps of other stuff too. 
 
 #### Widening trends
-There is some rough widening trend work that can be done in the section. To be able to run this part of the code you need to have run the code that ([StratBuilder_buildchannelwidth.ipynb](https://github.com/salpheus/BarCode/blob/main/StratBuilder_buildchannelwidth.ipynb). 
+There is some rough widening trend work that can be done in the section. To be able to run this part of the code you need to have run the [StratBuilder_buildchannelwidth.ipynb](https://github.com/salpheus/BarCode/blob/main/StratBuilder_buildchannelwidth.ipynb) to extract the channel width data. 
 
 ***
 If you want to map bars and get more detailed statistics (in bulk), you have to use [BPick_fnl.ipynb](https://github.com/salpheus/BarCode/blob/main/BPick_fnl.ipynb)
