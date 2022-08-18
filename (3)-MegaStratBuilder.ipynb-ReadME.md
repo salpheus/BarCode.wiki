@@ -53,7 +53,7 @@ There is some rough widening trend work that can be done in the section. To be a
 ***
 If you want to map bars and get more detailed statistics (in bulk), you have to use [BPick_fnl.ipynb](https://github.com/salpheus/BarCode/blob/main/BPick_fnl.ipynb)
 ***
-### Extracting main (highest order) bounding surfaces 
+### 3.4. Extracting main (highest order) bounding surfaces 
 For package-scale, automated analysis
 
 The final component of MSB is a semi-automated component for extracting the main bounding surfaces, I had to make this bc the erosional surface array has NaNs at locations where there is no erosion or depositional hiatus so there isn't a 'complete' surface. 
